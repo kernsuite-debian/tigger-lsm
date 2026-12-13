@@ -1,3 +1,10 @@
+tigger-lsm (1.8.0-2kern1) noble; urgency=medium
+
+  [ Athanaseus Javas Ramaila ]
+  * Replace past.builtins.cmp, which fails on Python 3.12.
+
+ -- KERN packaging <packaging@kernsuite.info>  Fri, 27 Nov 2026 10:08:31 +0000
+
 tigger-lsm (1.8.0-1kern1) noble; urgency=medium
 
   [ Athanaseus Javas Ramaila ]
