@@ -1,0 +1,37 @@
+Description: ndarray.tostring() was removed in numpy 2.3; use tobytes().
+ Used when reading NEWSTAR (.MDL) sky models.
+Author: KERN packaging <packaging@kernsuite.info>
+---
+Index: tigger-lsm/Tigger/Models/Formats/NEWSTAR.py
+===================================================================
+--- tigger-lsm.orig/Tigger/Models/Formats/NEWSTAR.py
++++ tigger-lsm/Tigger/Models/Formats/NEWSTAR.py
+@@ -76,22 +76,22 @@ def radec_to_lm_ncp(ra0, dec0, ra, dec):
+ def parseGFH(gfh):
+     """Parses the GFH (general file header?) structure at the beginning of the file"""
+     ## type
+-    ftype = gfh[0:4].tostring()
++    ftype = gfh[0:4].tobytes()
+     ## length & version
+     fhlen, fver = struct.unpack('ii', gfh[4:12])
+     ### creation date
+-    crdate = gfh[12:23].tostring()
++    crdate = gfh[12:23].tobytes()
+     ### creation time
+-    crtime = gfh[23:28].tostring()
++    crtime = gfh[23:28].tobytes()
+     ### revision date
+-    rrdate = gfh[28:39].tostring()
++    rrdate = gfh[28:39].tobytes()
+     ### revision time
+-    rrtime = gfh[39:44].tostring()
++    rrtime = gfh[39:44].tobytes()
+     ### revision count
+     rcount = struct.unpack('i', gfh[44:48])
+     rcount = rcount[0]
+     ### node name
+-    nname = gfh[48:128].tostring()
++    nname = gfh[48:128].tobytes()
+     ### types
+     dattp = struct.unpack('B', gfh[128:129])[0]
+     link1, link2 = struct.unpack('ii', gfh[152:160])

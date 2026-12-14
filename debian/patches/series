@@ -1,1 +1,2 @@
 replace-past-cmp.patch
+numpy2-tobytes.patch
